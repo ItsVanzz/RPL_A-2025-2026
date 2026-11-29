@@ -92,7 +92,7 @@ export const GALLERY: readonly (readonly [string, string])[] = [
   ["Buka puasa bersama", "/galeri/buka-puasa-bersama.jpg"],
 ];
 
-export const STACK = ["HTML", "CSS", "TypeScript", "Tailwind", "Vite", "PHP", "Laravel", "MySQL", "Git", "Linux", "Figma", "Node.js"] as const;
+export const STACK = ["HTML", "CSS", "TypeScript", "Tailwind", "PHP", "Laravel", "MySQL", "Git", "Linux", "Figma", "Node.js"] as const;
 
 /** [judul, artis, file]. Taruh file mp3 di public/music/ lalu ganti isi daftar ini. */
 export const PLAYLIST: readonly (readonly [string, string, string])[] = [

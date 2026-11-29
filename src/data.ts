@@ -54,12 +54,12 @@ const DAFTAR: readonly (readonly [string, string, string])[] = [
 ];
 
 /** Jabatan pengurus: tulis nama persis seperti di DAFTAR. Yang tidak tercatat otomatis "Taruna".*/
-const PENGURUS: Record<string, string> = { "": "Danton",
-                                           "Sahrul Gunawan": "Wakil Danton",
-                                           "Ridan Saepuloh Budiana": "Sekretaris 1",
-                                           "Zahara Apriliani": "Sekretaris 2",
-                                           "Dewi": "Bendahara 1",
-                                           "Bainal Hakim Alfa Raihan": "Bendahara 2",};
+const PENGURUS: Record<string, string> = {"": "Danton",
+                                          "Sahrul Gunawan": "Wakil Danton",
+                                          "Ridan Saepuloh Budiana": "Sekretaris 1",
+                                          "Zahara Apriliani": "Sekretaris 2",
+                                          "Dewi": "Bendahara 1",
+                                          "Bainal Hakim Alfa Raihan": "Bendahara 2"};
 
 /** Urutan jabatan untuk filter "Pengurus" (sama dengan urutan baris di PENGURUS). */
 export const URUTAN = Object.values(PENGURUS);
@@ -87,6 +87,9 @@ export const STACK = ["HTML", "CSS", "TypeScript", "Tailwind", "Vite", "PHP", "L
 
 /** [judul, artis, file]. Taruh file mp3 di public/music/ lalu ganti isi daftar ini. */
 export const PLAYLIST: readonly (readonly [string, string, string])[] = [
-  ["Judul lagu 1", "Artis 1", "/music/lagu-1.mp3"],
-  ["Judul lagu 2", "Artis 2", "/music/lagu-2.mp3"],
+  ["About You", "The 1975", "public/music/The_1975-About_You.mp3"],
+  ["Serana", "For Revenge", "public/music/For_Revenge-Serana.mp3"],
+  ["Firasat", "Marcell", "public/music/Firasat-Marcell.mp3"],
+  ["Kaulah Ahlinya Bagiku", "Voo Dilan", "public/music/Voor_Dilan-Kaulah_Ahlinya_Bagiku.mp3"],
+  ["Seasons", "Wave To Earth", "public/music/wave_to_earth-seasons.mp3"],
 ];

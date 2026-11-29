@@ -45,7 +45,7 @@
         </div>
       </div>
       <div class="card hero-card min-w-0 overflow-hidden font-mono text-[13.5px] leading-7" aria-label="Terminal dekoratif">
-        <div class="flex items-center gap-1.5 border-b border-line bg-surface2 px-3.5 py-2.5 text-xs text-muted"><i class="size-2.5 rounded-full bg-line"></i><i class="size-2.5 rounded-full bg-line"></i><i class="size-2.5 rounded-full bg-line"></i><span class="ml-auto">taruna@xi-rpl-a: ~</span></div>
+        <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-line bg-surface2 px-3.5 py-2.5 text-xs text-muted"><span class="flex gap-2" aria-hidden="true"><i class="tdot" style="background:#ff5f57" data-g="×"></i><i class="tdot" style="background:#febc2e" data-g="–"></i><i class="tdot" style="background:#28c840" data-g="+"></i></span><span class="truncate text-center">taruna@xi-rpl-a — zsh — 80×24</span><span class="w-[52px]" aria-hidden="true"></span></div>
 <pre id="term" class="m-0 overflow-x-auto whitespace-pre px-[18px] py-4"><span class="text-accent">$</span> whoami
 XI RPL A · Rekayasa Perangkat Lunak
 <span class="text-accent">$</span> ping masa-depan -c 3
@@ -80,7 +80,8 @@ XI RPL A · Rekayasa Perangkat Lunak
   <section id="walikelas" class="sec"><div class="wrap">
     <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 02 — wali kelas</p><h2 class="h2">Pembimbing kami.</h2></div>
     <div class="card grid max-w-xl grid-cols-[auto_1fr] items-start gap-[18px] p-6">
-      <div class="grid size-16 place-items-center rounded-xl border border-line bg-surface2 font-display text-xl font-extrabold text-accent" aria-hidden="true">BS</div>
+      <!-- foto wali kelas: taruh public/foto/wali-kelas.jpg (tanpa file, tampil inisial) -->
+      <div class="relative grid size-20 place-items-center overflow-hidden rounded-xl border border-line bg-surface2 font-display text-2xl font-extrabold text-accent" aria-hidden="true">IR<img src="/foto/wali-kelas.jpg" alt="" width="80" height="80" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" onerror="this.remove()"></div>
       <div>
         <h3 class="font-display text-lg font-semibold">Ibu Imas Rohayati, S.T.</h3>
         <p class="font-mono text-xs text-muted">Guru Produktif RPL</p>

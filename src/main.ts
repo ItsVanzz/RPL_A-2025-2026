@@ -139,9 +139,10 @@ $("#hops").innerHTML = HOPS.map(([d, t, p], i) => {
   </li>`;
 }).join("");
 
-/* galeri: kotak penanda di canvas, ditimpa <img> kalau file fotonya ada */
+/* galeri: satu kartu = satu album. Kartu menampilkan foto pertama, lightbox menggeser semua foto di album.
+   Kotak penanda di canvas ditimpa <img> kalau file fotonya ada. */
 const tok = (n: string) => getComputedStyle(root).getPropertyValue(n).trim();
-function paint(cv: HTMLCanvasElement, i: number) {
+function paint(cv: HTMLCanvasElement, i: number, name: string) {
   const c = cv.getContext("2d")!, w = cv.width, h = cv.height;
   c.fillStyle = tok("--surface-2"); c.fillRect(0, 0, w, h);
   c.strokeStyle = tok("--line"); c.lineWidth = Math.max(1, w / 300);
@@ -151,40 +152,41 @@ function paint(cv: HTMLCanvasElement, i: number) {
   c.beginPath(); c.arc(w * (0.25 + (0.5 * ((i * 37) % 10)) / 10), h * 0.42, Math.min(w, h) * 0.12, 0, Math.PI * 2); c.fill();
   c.globalAlpha = 1; c.fillStyle = tok("--muted");
   c.font = `${Math.round(w / 34)}px "JetBrains Mono", monospace`;
-  c.fillText(GALLERY[i][1].split("/").pop() ?? "", w * 0.05, h * 0.12);
+  c.fillText(name.split("/").pop() ?? "", w * 0.05, h * 0.12);
 }
 const gal = $("#gallery"), lb = $<HTMLDialogElement>("#lightbox");
-let cur = 0;
-gal.innerHTML = GALLERY.map(([cap, src], i) => `
-  <button type="button" data-i="${i}" aria-label="Perbesar: ${esc(cap)}" style="--d:${i}" class="rv group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface2 p-0 ${i === 0 || i === 5 ? "md:col-span-2 md:aspect-auto" : ""}">
+let al = 0, ph = 0; // album dan foto yang sedang dibuka di lightbox
+gal.innerHTML = GALLERY.map(([cap, fotos], i) => `
+  <button type="button" data-i="${i}" aria-label="Buka album ${esc(cap)}, ${fotos.length} foto" style="--d:${i}" class="rv group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface2 p-0 ${i === 0 || i === 5 ? "md:col-span-2 md:aspect-auto" : ""}">
     <canvas width="600" height="450" class="absolute inset-0 size-full transition-transform duration-500 ease-out group-hover:scale-105"></canvas>
-    <img src="${src}" alt="${esc(cap)}" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" onerror="this.remove()">
-    <span class="absolute inset-x-0 bottom-0 bg-black/70 px-3 py-2 text-left font-mono text-xs text-white">${esc(cap)}</span>
+    <img src="${fotos[0]}" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" onerror="this.remove()">
+    <span class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-black/70 px-3 py-2 text-left font-mono text-xs text-white"><span class="truncate">${esc(cap)}</span><span class="shrink-0 text-link">${fotos.length} foto</span></span>
   </button>`).join("");
 function showLb(i: number) {
-  cur = (i + GALLERY.length) % GALLERY.length;
-  paint($<HTMLCanvasElement>("#lbCanvas"), cur);
-  $("#lbCap").textContent = `${cur + 1}/${GALLERY.length} · ${GALLERY[cur][0]}`;
+  const [cap, fotos] = GALLERY[al];
+  ph = (i + fotos.length) % fotos.length;
+  paint($<HTMLCanvasElement>("#lbCanvas"), al, fotos[ph]);
+  $("#lbCap").textContent = `${cap} · ${ph + 1}/${fotos.length}`;
   const img = $<HTMLImageElement>("#lbImg");
   img.hidden = true;
   img.onload = () => { img.hidden = false; };
-  img.alt = GALLERY[cur][0];
-  img.src = GALLERY[cur][1];
+  img.alt = `${cap}, foto ${ph + 1}`;
+  img.src = fotos[ph];
 }
 function drawGallery() {
-  gal.querySelectorAll<HTMLCanvasElement>("canvas").forEach((cv, i) => paint(cv, i));
-  if (lb.open) showLb(cur);
+  gal.querySelectorAll<HTMLCanvasElement>("canvas").forEach((cv, i) => paint(cv, i, GALLERY[i][1][0]));
+  if (lb.open) showLb(ph);
 }
 gal.addEventListener("click", (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-i]");
   if (!b) return;
-  showLb(Number(b.dataset.i)); lb.showModal();
+  al = Number(b.dataset.i); showLb(0); lb.showModal();
 });
-$("#lbPrev").onclick = () => showLb(cur - 1);
-$("#lbNext").onclick = () => showLb(cur + 1);
+$("#lbPrev").onclick = () => showLb(ph - 1);
+$("#lbNext").onclick = () => showLb(ph + 1);
 $("#lbClose").onclick = () => lb.close();
 lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") showLb(cur - 1); if (e.key === "ArrowRight") showLb(cur + 1); });
+lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") showLb(ph - 1); if (e.key === "ArrowRight") showLb(ph + 1); });
 drawGallery();
 document.fonts?.ready.then(drawGallery);
 
@@ -271,22 +273,28 @@ countUp($("#statMembers"), MEMBERS.length);
 const stackItem = (s: string) => `<span class="whitespace-nowrap pr-10">${esc(s)}<b class="pl-10 font-normal text-accent">◆</b></span>`;
 $("#marqueeTrack").innerHTML = Array(4).fill(STACK.map(stackItem).join("")).join("");
 
-/* terminal hero: baris perintah diketik, output muncul bertahap */
+/* terminal hero: baris perintah diketik dengan kursor, output muncul bertahap, lalu diulang */
 async function typeTerm() {
   const pre = $("#term");
   const P = '<span class="text-accent">$</span> ';
+  const CARET = '<span class="cursor inline-block h-[1.1em] w-2 bg-accent align-text-bottom"></span>';
   const lines = pre.innerHTML.split("\n");
   pre.innerHTML = lines.map((l) => `<div class="tl off">${l}</div>`).join("");
   const els = [...pre.querySelectorAll<HTMLElement>(".tl")];
-  await wait(500);
-  for (const [i, el] of els.entries()) {
-    const html = lines[i];
-    el.classList.remove("off");
-    if (html.startsWith(P) && !html.includes("<", P.length)) {
-      const txt = html.slice(P.length);
-      for (let k = 1; k <= txt.length; k++) { el.innerHTML = P + esc(txt.slice(0, k)); await wait(45); }
-      await wait(250);
-    } else await wait(180);
+  while (true) {
+    els.forEach((el) => el.classList.add("off"));
+    await wait(500);
+    for (const [i, el] of els.entries()) {
+      const html = lines[i];
+      el.classList.remove("off");
+      if (html.startsWith(P) && !html.includes("<", P.length)) {
+        const txt = html.slice(P.length);
+        for (let k = 1; k <= txt.length; k++) { el.innerHTML = P + esc(txt.slice(0, k)) + CARET; await wait(45); }
+        await wait(250);
+        el.innerHTML = P + esc(txt);
+      } else await wait(180);
+    }
+    await wait(6000);
   }
 }
 if (!reduce) typeTerm();

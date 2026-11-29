@@ -73,23 +73,21 @@ export const MEMBERS = DAFTAR.map(([n, k, h], i) =>
 /** [tanggal ISO, judul, keterangan] */
 export const HOPS: readonly (readonly [string, string, string])[] = [
   ["2025-07-14", "Hari pertama MPLS", "Pembagian struktur kelas dan kesepakatan aturan bersama."],
-  ["2025-07-21", "Latdastar", "Latihan dasar taruna untuk pembentukan karater taruna"],
-  ["2025-10-02", "Kunjungan industri", "Belajar alur kerja tim developer di software house lokal."],
-  ["2025-12-05", "Pameran proyek semester 1", "Tujuh aplikasi web kelompok dipresentasikan ke guru dan adik kelas."],
-  ["2026-02-20", "Classmeeting futsal", "Kalah di semifinal, tapi suporter paling ramai."],
-  ["2026-06-10", "Rencana: persiapan PKL", "Pembekalan dan pembagian tempat praktik kerja lapangan."],
+  ["2025-07-21", "Latdastar", "Latihan dasar taruna untuk pembentukan karater taruna."],
+  ["2025-10-22", "Pelantikan angkatan XXIV", "Momen bahagia setelah pelatihan 3 bulan resmi dilantik menjadi Taruna."],
+  ["2025-12-25", "Pembagian Raport semester 1", "Hasil belajar selama 6 bulan pertama."],
+  ["2026-04-23", "Kunjungan Industri", "Kunjungan ke Jakarta Smart City, belajar mengenai JAKI dan belajar sejarah di Monas."],
+  ["2026-07-15", "Naik ke tingkat XI", "Memulai pembelajaran lanjut"],
 ];
 
-/** [keterangan, file foto]. Taruh foto di public/galeri/ dengan nama file persis seperti di sini. Tanpa file, tampil kotak penanda. */
-export const GALLERY: readonly (readonly [string, string])[] = [
-  ["Masa Pengenalan Lingkungan Sekolah", "/galeri/upacara-17-agustus.jpg"],
-  ["Latdastar", "/galeri/upacara-17-agustus.jpg"],
-  ["Praktik di lab RPL", "/galeri/praktik-lab-rpl.jpg"],
-  ["Kunjungan industri", "/galeri/kunjungan-industri.jpg"],
-  ["Classmeeting futsal", "/galeri/classmeeting-futsal.jpg"],
-  ["Foto bersama akhir semester", "/galeri/foto-bersama.jpg"],
-  ["Belajar kelompok", "/galeri/belajar-kelompok.jpg"],
-  ["Buka puasa bersama", "/galeri/buka-puasa-bersama.jpg"],
+/** [judul album, [file foto...]]. Satu entri = satu kartu. Taruh foto di public/galeri/ dengan nama file persis seperti di sini. Tanpa file, tampil kotak penanda. */
+export const GALLERY: readonly (readonly [string, readonly string[]])[] = [
+  ["MPLS", ["/galeri/mpls/mpls1.jpg", "/galeri/mpls/mpls2.jpg", "/galeri/mpls/mpls3.jpg", "/galeri/mpls/mpls4.jpg", "/galeri/mpls/mpls5.jpg", "/galeri/mpls/mpls6.jpg", "/galeri/mpls/mpls7.jpg", "/galeri/mpls/mpls8.jpg", "/galeri/mpls/mpls9.jpg", "/galeri/mpls/mpls10.jpg", "/galeri/mpls/mpls11.jpg", "/galeri/mpls/mpls12.jpg"]],
+  ["Latdastar", ["/galeri/latdastar/latdastar74.jpg", "/galeri/latdastar/latdastar75.jpg", "/galeri/latdastar/latdastar76.jpg", "/galeri/latdastar/latdastar77.jpg", "/galeri/latdastar/latdastar78.jpg", "/galeri/latdastar/latdastar79.jpg", "/galeri/latdastar/latdastar80.jpg", "/galeri/latdastar/latdastar81.jpg", "/galeri/latdastar/latdastar82.jpg", "/galeri/latdastar/latdastar117.jpg", "/galeri/latdastar/latdastar118.jpg", "/galeri/latdastar/latdastar134.jpg", "/galeri/latdastar/latdastar135.jpg", "/galeri/latdastar/latdastar136.jpg", "/galeri/latdastar/latdastar137.jpg", "/galeri/latdastar/latdastar138.jpg", "/galeri/latdastar/latdastar139.jpg", "/galeri/latdastar/latdastar191.jpg", "/galeri/latdastar/latdastar192.jpg", "/galeri/latdastar/latdastar193.jpg", "/galeri/latdastar/latdastar194.jpg", "/galeri/latdastar/latdastar195.jpg", "/galeri/latdastar/latdastar196.jpg"]],
+  ["Kebersamaan", ["/galeri/kebersamaan/IMG-20260429-WA0010.jpg", "/galeri/kebersamaan/IMG-20260429-WA0011.jpg", "/galeri/kebersamaan/IMG-20260429-WA0012.jpg", "/galeri/kebersamaan/IMG-20260429-WA0013.jpg", "/galeri/kebersamaan/IMG-20260624-WA0003.jpg", "/galeri/kebersamaan/IMG-20260624-WA0004.jpg", "/galeri/kebersamaan/IMG-20260624-WA0005.jpg", "/galeri/kebersamaan/IMG-20260624-WA0006.jpg", "/galeri/kebersamaan/IMG-20260624-WA0007.jpg", "/galeri/kebersamaan/IMG-20260624-WA0009.jpg", "/galeri/kebersamaan/IMG-20260624-WA0011.jpg", "/galeri/kebersamaan/IMG-20260624-WA0013.jpg", "/galeri/kebersamaan/IMG-20260624-WA0021.jpg", "/galeri/kebersamaan/IMG-20260624-WA0023.jpg", "/galeri/kebersamaan/IMG-20260813-WA0010.jpg", "/galeri/kebersamaan/IMG-20260813-WA0013.jpg", "/galeri/kebersamaan/IMG-20260813-WA0014.jpg", "/galeri/kebersamaan/IMG-20260813-WA0015.jpg", "/galeri/kebersamaan/IMG-20260813-WA0016.jpg", "/galeri/kebersamaan/IMG-20260813-WA0017.jpg", "/galeri/kebersamaan/IMG-20260813-WA0018.jpg", "/galeri/kebersamaan/IMG-20260813-WA0019.jpg", "/galeri/kebersamaan/IMG-20260813-WA0020.jpg", "/galeri/kebersamaan/IMG-20260813-WA0021.jpg", "/galeri/kebersamaan/IMG-20260813-WA0022.jpg", "/galeri/kebersamaan/IMG-20260813-WA0023.jpg", "/galeri/kebersamaan/IMG-20260813-WA0024.jpg", "/galeri/kebersamaan/IMG-20260813-WA0025.jpg", "/galeri/kebersamaan/IMG-20260813-WA0026.jpg"]],
+  ["The Boys", ["/galeri/boys/IMG-20260603-WA0007.jpg", "/galeri/boys/IMG-20260603-WA0009.jpg", "/galeri/boys/IMG-20260603-WA0018.jpg", "/galeri/boys/IMG-20260603-WA0020.jpg", "/galeri/boys/IMG-20260603-WA0025.jpg", "/galeri/boys/IMG-20260603-WA0027.jpg", "/galeri/boys/IMG-20260603-WA0030.jpg", "/galeri/boys/IMG-20260603-WA0031.jpg", "/galeri/boys/IMG-20260603-WA0032.jpg", "/galeri/boys/IMG-20260624-WA0062.jpg", "/galeri/boys/IMG-20260624-WA0063.jpg", "/galeri/boys/IMG-20260624-WA0066.jpg", "/galeri/boys/IMG-20260624-WA0071.jpg", "/galeri/boys/IMG-20260730-WA0004.jpg", "/galeri/boys/IMG-20260730-WA0008.jpg", "/galeri/boys/IMG-20260730-WA0012.jpg", "/galeri/boys/IMG-20260730-WA0021.jpg", "/galeri/boys/IMG-20260730-WA0022.jpg", "/galeri/boys/IMG-20260730-WA0024.jpg", "/galeri/boys/IMG-20260730-WA0027.jpg", "/galeri/boys/IMG-20260730-WA0029.jpg"]],
+  ["Sumpah Pemuda", ["/galeri/sumpah-pemuda/DSC_2870 (1).JPG", "/galeri/sumpah-pemuda/DSC_2871.JPG", "/galeri/sumpah-pemuda/DSC_2906.JPG", "/galeri/sumpah-pemuda/DSC_2907.JPG", "/galeri/sumpah-pemuda/DSC_2908.JPG"]],
+  ["Buka Bersama", ["/galeri/bukber/IMG-20260304-WA0080.jpg", "/galeri/bukber/IMG-20260304-WA0081.jpg", "/galeri/bukber/IMG-20260717-WA0037.jpg"]],
 ];
 
 export const STACK = ["HTML", "CSS", "TypeScript", "Tailwind", "PHP", "Laravel", "MySQL", "Git", "Linux", "Figma", "Node.js"] as const;

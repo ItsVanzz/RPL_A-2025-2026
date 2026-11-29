@@ -27,7 +27,7 @@ const DAFTAR: readonly (readonly [string, string, string])[] = [
   ["Davit Raffael", "", ""],
   ["Denis Suketa", "", ""],
   ["Dewi", "", ""],
-  ["Dizan Renaldi Saputra", "", "Running, Swimming kalo ada money"],
+  ["Dizan Renaldi Saputra", "Bermimpilah setinggi langit, maka jika engkau jatuh, engkau akan jatuh di antara bintang-bintang", "Running, Swimming kalo ada money"],
   ["Fadila Nurahman", "", ""],
   ["Fatimah Nur Azka Juliani", "", ""],
   ["Ivan Nur Rohman", "Jadikan kegagalan sebagai pembelajaran yang lebih baik kedepannya", "Mancing"],
@@ -48,7 +48,7 @@ const DAFTAR: readonly (readonly [string, string, string])[] = [
   ["Sri Gumilang Sari", "", ""],
   ["Vhalent Damar Prawihiant", "", ""],
   ["Widya Apriliani Warman", "", ""],
-  ["Wily Widiansyah", "", ""],
+  ["Wily Widiansyah", "Kulibat kan Allah di setiap langkah ku", "Public speaking"],
   ["Yulia Agustia", "", ""],
   ["Zahara Apriliani", "", ""],
 ];

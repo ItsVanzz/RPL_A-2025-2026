@@ -53,13 +53,15 @@ const DAFTAR: readonly (readonly [string, string, string])[] = [
   ["Zahara Apriliani", "", ""],
 ];
 
-/** Jabatan pengurus: tulis nama persis seperti di DAFTAR. Yang tidak tercatat otomatis "Taruna".*/
+/** Jabatan pengurus: tulis nama persis seperti di DAFTAR. Yang tidak tercatat otomatis "Taruna".
+ *  URUTAN BARIS DI SINI = urutan tampil di filter "Pengurus" (Danton paling awal, Bendahara 2 paling akhir). Di "Semua" tetap urut absen.
+ *  Isi nama Danton pada baris pertama (sekarang masih ""). */
 const PENGURUS: Record<string, string> = {"": "Danton",
                                           "Sahrul Gunawan": "Wakil Danton",
                                           "Ridan Saepuloh Budiana": "Sekretaris 1",
                                           "Zahara Apriliani": "Sekretaris 2",
                                           "Dewi": "Bendahara 1",
-                                          "Bainal Hakim Alfa Raihan": "Bendahara 2"};
+                                          "Bainal Hakim Alfa Raihan": "Bendahara 2",};
 
 /** Urutan jabatan untuk filter "Pengurus" (sama dengan urutan baris di PENGURUS). */
 export const URUTAN = Object.values(PENGURUS);
@@ -70,7 +72,7 @@ export const MEMBERS = DAFTAR.map(([n, k, h], i) =>
 
 /** [tanggal ISO, judul, keterangan] */
 export const HOPS: readonly (readonly [string, string, string])[] = [
-  ["2025-07-14", "Hari pertama MPLS", "Pembagian struktur kelas dan kesepakatan aturan bersama."],
+  ["2025-07-14", "Hari pertama di kelas XI", "Pembagian struktur kelas dan kesepakatan aturan bersama."],
   ["2025-08-17", "Lomba 17 Agustus", "Juara 2 lomba estafet kelereng tingkat jurusan."],
   ["2025-10-02", "Kunjungan industri", "Belajar alur kerja tim developer di software house lokal."],
   ["2025-12-05", "Pameran proyek semester 1", "Tujuh aplikasi web kelompok dipresentasikan ke guru dan adik kelas."],
@@ -78,9 +80,16 @@ export const HOPS: readonly (readonly [string, string, string])[] = [
   ["2026-06-10", "Rencana: persiapan PKL", "Pembekalan dan pembagian tempat praktik kerja lapangan."],
 ];
 
-export const GALLERY = [
-  "Upacara 17 Agustus", "Praktik di lab RPL", "Kunjungan industri", "Pameran proyek",
-  "Classmeeting futsal", "Foto bersama akhir semester", "Belajar kelompok", "Buka puasa bersama",
+/** [keterangan, file foto]. Taruh foto di public/galeri/ dengan nama file persis seperti di sini. Tanpa file, tampil kotak penanda. */
+export const GALLERY: readonly (readonly [string, string])[] = [
+  ["Masa Pengenalan Lingkungan Sekolah", "/galeri/upacara-17-agustus.jpg"],
+  ["Upacara 17 Agustus", "/galeri/upacara-17-agustus.jpg"],
+  ["Praktik di lab RPL", "/galeri/praktik-lab-rpl.jpg"],
+  ["Kunjungan industri", "/galeri/kunjungan-industri.jpg"],
+  ["Classmeeting futsal", "/galeri/classmeeting-futsal.jpg"],
+  ["Foto bersama akhir semester", "/galeri/foto-bersama.jpg"],
+  ["Belajar kelompok", "/galeri/belajar-kelompok.jpg"],
+  ["Buka puasa bersama", "/galeri/buka-puasa-bersama.jpg"],
 ];
 
 export const STACK = ["HTML", "CSS", "TypeScript", "Tailwind", "Vite", "PHP", "Laravel", "MySQL", "Git", "Linux", "Figma", "Node.js"] as const;

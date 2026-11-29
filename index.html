@@ -129,7 +129,7 @@ XI RPL A · Rekayasa Perangkat Lunak
       <div class="grid content-start gap-2.5">
         <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Instagram</span><a class="break-words" href="https://www.instagram.com/software.engineers.a/" target="_blank" rel="noopener">@software.engineers.a</a></div>
         <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Email</span><b class="break-words font-medium">2526399.rhevan@smkn-2sbg.sch.id</b></div>
-        <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">WhatsApp</span><b class="break-words font-medium">0821-1524-1289</b></div>
+        <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">WhatsApp</span><a class="break-words" href="https://wa.me/6281234567890" target="_blank" rel="noopener">0821-1524-1289</a></div>
         <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Lokasi</span><span>Jl. Kapten Piere Tendean Km. 05, Kelurahan Dangdeur, Kecamatan Subang, Kabupaten Subang, Jawa Barat 41212</span></div>
         <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Repo</span><a class="break-words" href="https://github.com/ItsVanzz/RPL_A-2025-2026" target="_blank" rel="noopener">github.com/ItsVanzz/RPL_A-2025-2026</a></div>
       </div>
@@ -154,7 +154,7 @@ XI RPL A · Rekayasa Perangkat Lunak
   </div>
 </footer>
 
-<aside id="player" hidden aria-label="Pemutar musik" class="fixed bottom-[max(4rem,calc(env(safe-area-inset-bottom)+3rem))] right-[max(1rem,env(safe-area-inset-right))] z-20 flex w-[min(320px,calc(100vw-2rem))] justify-end font-mono text-[13px]">
+<aside id="player" hidden aria-label="Pemutar musik" class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20 flex w-[min(320px,calc(100vw-2rem))] justify-end font-mono text-[13px]">
   <button id="pFab" type="button" hidden class="icon-btn size-11 rounded-full text-base" aria-label="Tampilkan pemutar musik">♪</button>
   <div id="pBody" class="card pbody w-full shadow-xl">
   <div class="flex items-center gap-2 p-2.5">
@@ -192,7 +192,10 @@ XI RPL A · Rekayasa Perangkat Lunak
 </dialog>
 
 <dialog id="lightbox" aria-label="Foto diperbesar" class="m-auto w-[min(900px,calc(100vw-2rem))] rounded-[10px] border border-line bg-surface p-0 text-fg backdrop:bg-black/75">
-  <canvas id="lbCanvas" width="1200" height="900" class="block aspect-[4/3] h-auto w-full"></canvas>
+  <div class="relative aspect-[4/3] w-full bg-black">
+    <canvas id="lbCanvas" width="1200" height="900" class="block size-full"></canvas>
+    <img id="lbImg" hidden alt="" class="absolute inset-0 size-full bg-black object-contain">
+  </div>
   <div class="flex items-center gap-2.5 px-3.5 py-3 font-mono text-[13px]">
     <button id="lbPrev" type="button" class="icon-btn" aria-label="Sebelumnya">←</button>
     <span id="lbCap" class="min-w-0 flex-1"></span>

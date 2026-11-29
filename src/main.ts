@@ -138,7 +138,7 @@ $("#hops").innerHTML = HOPS.map(([d, t, p], i) => {
   </li>`;
 }).join("");
 
-/* galeri: penanda tempat digambar di canvas, ganti dengan <img> */
+/* galeri: kotak penanda di canvas, ditimpa <img> kalau file fotonya ada */
 const tok = (n: string) => getComputedStyle(root).getPropertyValue(n).trim();
 function paint(cv: HTMLCanvasElement, i: number) {
   const c = cv.getContext("2d")!, w = cv.width, h = cv.height;
@@ -150,19 +150,25 @@ function paint(cv: HTMLCanvasElement, i: number) {
   c.beginPath(); c.arc(w * (0.25 + (0.5 * ((i * 37) % 10)) / 10), h * 0.42, Math.min(w, h) * 0.12, 0, Math.PI * 2); c.fill();
   c.globalAlpha = 1; c.fillStyle = tok("--muted");
   c.font = `${Math.round(w / 34)}px "JetBrains Mono", monospace`;
-  c.fillText(`foto_${String(i + 1).padStart(2, "0")}.jpg`, w * 0.05, h * 0.12);
+  c.fillText(GALLERY[i][1].split("/").pop() ?? "", w * 0.05, h * 0.12);
 }
 const gal = $("#gallery"), lb = $<HTMLDialogElement>("#lightbox");
 let cur = 0;
-gal.innerHTML = GALLERY.map((cap, i) => `
+gal.innerHTML = GALLERY.map(([cap, src], i) => `
   <button type="button" data-i="${i}" aria-label="Perbesar: ${esc(cap)}" style="--d:${i}" class="rv group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface2 p-0 ${i === 0 || i === 5 ? "md:col-span-2 md:aspect-auto" : ""}">
     <canvas width="600" height="450" class="absolute inset-0 size-full transition-transform duration-500 ease-out group-hover:scale-105"></canvas>
+    <img src="${src}" alt="${esc(cap)}" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" onerror="this.remove()">
     <span class="absolute inset-x-0 bottom-0 bg-black/70 px-3 py-2 text-left font-mono text-xs text-white">${esc(cap)}</span>
   </button>`).join("");
 function showLb(i: number) {
   cur = (i + GALLERY.length) % GALLERY.length;
   paint($<HTMLCanvasElement>("#lbCanvas"), cur);
-  $("#lbCap").textContent = `${cur + 1}/${GALLERY.length} · ${GALLERY[cur]}`;
+  $("#lbCap").textContent = `${cur + 1}/${GALLERY.length} · ${GALLERY[cur][0]}`;
+  const img = $<HTMLImageElement>("#lbImg");
+  img.hidden = true;
+  img.onload = () => { img.hidden = false; };
+  img.alt = GALLERY[cur][0];
+  img.src = GALLERY[cur][1];
 }
 function drawGallery() {
   gal.querySelectorAll<HTMLCanvasElement>("canvas").forEach((cv, i) => paint(cv, i));

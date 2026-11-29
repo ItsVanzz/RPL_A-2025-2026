@@ -72,8 +72,8 @@ export const MEMBERS = DAFTAR.map(([n, k, h], i) =>
 
 /** [tanggal ISO, judul, keterangan] */
 export const HOPS: readonly (readonly [string, string, string])[] = [
-  ["2025-07-14", "Hari pertama di kelas XI", "Pembagian struktur kelas dan kesepakatan aturan bersama."],
-  ["2025-08-17", "Lomba 17 Agustus", "Juara 2 lomba estafet kelereng tingkat jurusan."],
+  ["2025-07-14", "Hari pertama MPLS", "Pembagian struktur kelas dan kesepakatan aturan bersama."],
+  ["2025-07-21", "Latdastar", "Latihan dasar taruna untuk pembentukan karater taruna"],
   ["2025-10-02", "Kunjungan industri", "Belajar alur kerja tim developer di software house lokal."],
   ["2025-12-05", "Pameran proyek semester 1", "Tujuh aplikasi web kelompok dipresentasikan ke guru dan adik kelas."],
   ["2026-02-20", "Classmeeting futsal", "Kalah di semifinal, tapi suporter paling ramai."],
@@ -83,7 +83,7 @@ export const HOPS: readonly (readonly [string, string, string])[] = [
 /** [keterangan, file foto]. Taruh foto di public/galeri/ dengan nama file persis seperti di sini. Tanpa file, tampil kotak penanda. */
 export const GALLERY: readonly (readonly [string, string])[] = [
   ["Masa Pengenalan Lingkungan Sekolah", "/galeri/upacara-17-agustus.jpg"],
-  ["Upacara 17 Agustus", "/galeri/upacara-17-agustus.jpg"],
+  ["Latdastar", "/galeri/upacara-17-agustus.jpg"],
   ["Praktik di lab RPL", "/galeri/praktik-lab-rpl.jpg"],
   ["Kunjungan industri", "/galeri/kunjungan-industri.jpg"],
   ["Classmeeting futsal", "/galeri/classmeeting-futsal.jpg"],

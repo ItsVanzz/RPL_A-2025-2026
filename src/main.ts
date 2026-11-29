@@ -1,4 +1,5 @@
 import "./style.css";
+import { startBg } from "./bg";
 import { NAV, MEMBERS, URUTAN, HOPS, GALLERY, STACK, PLAYLIST } from "./data";
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -338,3 +339,13 @@ if (PLAYLIST.length) {
   au.addEventListener("ended", () => load(ti + 1, true));
   au.addEventListener("error", () => { setPlaying(false); $("#pSub").textContent = "File lagu tidak ditemukan di public/music/"; });
 }
+
+/* latar jaringan + sorot kursor di kartu */
+startBg(reduce);
+addEventListener("pointermove", (e) => {
+  const k = (e.target as HTMLElement).closest<HTMLElement>(".card");
+  if (!k) return;
+  const r = k.getBoundingClientRect();
+  k.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  k.style.setProperty("--my", `${e.clientY - r.top}px`);
+}, { passive: true });

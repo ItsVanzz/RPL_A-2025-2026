@@ -137,3 +137,9 @@ html.js .sw.go .sw-w > i, html.js .rv.in .sw .sw-w > i, html.js .sw.rv.in .sw-w 
   #walikelas .card { grid-template-columns: 1fr; justify-items: center; text-align: center; margin-inline: auto; }
   #walikelas blockquote { border-left-width: 0; padding-left: 0; }
 }
+
+/* latar jaringan: di belakang semua konten, tidak menangkap klik */
+#bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+/* sorot kursor: lingkaran cahaya mengikuti pointer di dalam kartu */
+.card:hover { background-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }

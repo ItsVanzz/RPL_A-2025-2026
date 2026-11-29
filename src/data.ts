@@ -87,9 +87,9 @@ export const STACK = ["HTML", "CSS", "TypeScript", "Tailwind", "Vite", "PHP", "L
 
 /** [judul, artis, file]. Taruh file mp3 di public/music/ lalu ganti isi daftar ini. */
 export const PLAYLIST: readonly (readonly [string, string, string])[] = [
-  ["About You", "The 1975", "public/music/The_1975-About_You.mp3"],
-  ["Serana", "For Revenge", "public/music/For_Revenge-Serana.mp3"],
-  ["Firasat", "Marcell", "public/music/Firasat-Marcell.mp3"],
-  ["Kaulah Ahlinya Bagiku", "Voo Dilan", "public/music/Voor_Dilan-Kaulah_Ahlinya_Bagiku.mp3"],
-  ["Seasons", "Wave To Earth", "public/music/wave_to_earth-seasons.mp3"],
+  ["About You", "The 1975", "music/The_1975-About_You.mp3"],
+  ["Serana", "For Revenge", "music/For_Revenge-Serana.mp3"],
+  ["Firasat", "Marcell", "music/Firasat-Marcell.mp3"],
+  ["Kaulah Ahlinya Bagiku", "Voor Dilan", "music/Voor_Dilan-Kaulah_Ahlinya_Bagiku.mp3"],
+  ["Seasons", "Wave To Earth", "music/wave_to_earth-seasons.mp3"],
 ];

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-ink: var(--accent-ink);
+  --color-link: var(--link);
+  --color-ok: var(--ok);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+:root {
+  --bg: #050b1a; --surface: #0a1530; --surface-2: #0f1d3d; --line: #1d3263;
+  --fg: #e6efff; --muted: #8fa5cc; --accent: #3d8bff; --accent-ink: #021029;
+  --link: #6fd3ff; --ok: #5eead4;
+  --glow: 0 0 22px color-mix(in srgb, var(--accent) 60%, transparent);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #edf3fc; --surface: #ffffff; --surface-2: #f4f8ff; --line: #cddaf0;
+  --fg: #0b1630; --muted: #4b5d80; --accent: #1a56db; --accent-ink: #ffffff;
+  --link: #0b6a9c; --ok: #0f766e;
+  --glow: 0 4px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+  html.js .rv { opacity: 1; transform: none; }
+  .sw-w > i { transform: none !important; }
+}
+body { @apply bg-bg font-body text-base leading-relaxed text-fg antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+@layer components {
+  .wrap { @apply mx-auto max-w-[1120px] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]; }
+  .sec { @apply border-t border-line py-16 md:py-20; }
+  .eyebrow { @apply font-mono text-xs font-semibold uppercase tracking-widest text-accent; }
+  .h2 { @apply font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-extrabold leading-[1.1] tracking-tight text-balance; }
+  .lede { @apply max-w-[62ch] text-muted; }
+  .btn { @apply inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-[18px] py-[11px] text-[15px] font-bold text-fg no-underline hover:border-accent transition duration-150 hover:-translate-y-0.5 active:translate-y-0; }
+  .btn-primary { @apply border-accent bg-accent text-ink; box-shadow: var(--glow); }
+  .chip { @apply cursor-pointer rounded-full border border-line bg-transparent px-3.5 py-1.5 text-[13px] text-muted hover:text-fg; }
+  .chip[aria-pressed="true"] { @apply border-accent bg-accent text-ink; }
+  .card { @apply rounded-[10px] border border-line bg-surface; }
+  .field { @apply w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-[15px] text-fg placeholder:text-muted; }
+  .icon-btn { @apply h-9 min-w-9 cursor-pointer rounded-lg border border-line bg-surface px-2.5 font-mono text-[13px] text-fg hover:border-accent; }
+}
+
+/* animasi: hanya transform + opacity, ringan untuk perangkat lemah */
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes glow { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-3%, 4%, 0) scale(1.08); } }
+
+/* scroll reveal: konten tetap tampil jika JS mati (kelas .js dipasang di <head>) */
+html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 70ms); }
+html.js .rv.in { opacity: 1; transform: none; }
+
+/* masuk bertahap saat load */
+.pop { animation: fade-up .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.hero-in > * { animation: fade-up .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-in > :nth-child(2) { animation-delay: .08s; }
+.hero-in > :nth-child(3) { animation-delay: .16s; }
+.hero-in > :nth-child(4) { animation-delay: .24s; }
+.hero-in > :nth-child(5) { animation-delay: .32s; }
+.hero-card { animation: fade-up .8s .2s cubic-bezier(.2, .7, .2, 1) both; }
+
+.glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent); animation: glow 14s ease-in-out infinite; will-change: transform; }
+
+/* terminal */
+.tl.off { visibility: hidden; }
+.cursor { animation: blink 1s steps(1, end) infinite; }
+
+/* marquee: 4 salinan, geser -50% = 2 salinan = 1 periode */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* scrollspy */
+#navDesktop a[aria-current="true"] { color: var(--fg); background: var(--surface); }
+
+dialog[open] { animation: fade-up .3s cubic-bezier(.2, .7, .2, 1) both; }
+dialog::backdrop { animation: fade-in .3s ease both; }
+
+/* glow biru: hanya judul hero dan kartu terminal */
+.glow-text { text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 70%, transparent); }
+.hero-card { box-shadow: var(--glow); border-color: var(--accent); }
+
+/* daftar taruna: coverflow, kartu tengah besar, samping mengecil dan buram (dihitung di main.ts) */
+.cflow { position: relative; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2.5rem calc(50% - 110px); }
+.cflow::-webkit-scrollbar { display: none; }
+.cf-card { flex: none; width: 220px; scroll-snap-align: center; cursor: pointer; transform: perspective(900px) rotateY(var(--r, 0deg)) scale(var(--s, 1)); opacity: var(--o, 1); filter: blur(var(--b, 0px)); transition: translate .25s cubic-bezier(.2, .7, .2, 1); }
+.cf-card:hover, .cf-card:focus-visible { translate: 0 -8px; }
+.cf-card.is-center { border-color: var(--accent); box-shadow: var(--glow); }
+
+/* judul: kata naik dari balik topeng, berurutan */
+.sw-w { display: inline-block; clip-path: inset(-.5em -.5em 0 -.5em); vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.sw-w > i { display: inline-block; font-style: normal; }
+html.js .sw > .sw-w > i, html.js .sw .sw-w > i { transform: translateY(110%) rotate(4deg); transform-origin: 0 100%; }
+html.js .sw.go .sw-w > i, html.js .rv.in .sw .sw-w > i, html.js .sw.rv.in .sw-w > i { transform: none; transition: transform .75s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--w, 0) * 60ms + 120ms); }
+
+/* popup profil: membal sedikit, isinya menyusul satu per satu */
+@keyframes spring { from { opacity: 0; transform: translateY(24px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ring { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+#profile[open] { animation: spring .5s cubic-bezier(.2, 1.25, .35, 1) both; }
+#profile[open] #prAvatar { animation: ring .6s .1s cubic-bezier(.2, 1.4, .35, 1) both; }
+#profile[open] #prName, #profile[open] #prRole, #profile[open] dl > * { animation: fade-up .5s cubic-bezier(.2, .7, .2, 1) both; }
+#profile[open] #prName { animation-delay: .18s; }
+#profile[open] #prRole { animation-delay: .24s; }
+#profile[open] dl > :nth-child(1) { animation-delay: .3s; }
+#profile[open] dl > :nth-child(2) { animation-delay: .36s; }
+#profile[open] dl > :nth-child(3) { animation-delay: .42s; }
+#profile[open] dl > :nth-child(4) { animation-delay: .5s; }
+#profile[open] dl > :nth-child(5) { animation-delay: .56s; }
+
+/* pemutar: muncul dari pojok, tombol kecil menyala saat lagu berjalan */
+@keyframes dock { from { opacity: 0; transform: translateY(14px) scale(.94); transform-origin: 100% 100%; } to { opacity: 1; transform: none; } }
+.pbody:not([hidden]), #pFab:not([hidden]) { animation: dock .35s cubic-bezier(.2, .9, .3, 1.1) both; }
+#pFab[data-playing="true"] { border-color: var(--accent); box-shadow: var(--glow); color: var(--accent); }
+
+/* hp: rata tengah. Di md ke atas (tablet, laptop, pc) tidak berubah. Terminal, timeline, dan form tetap rata kiri. */
+@media (max-width: 767.98px) {
+  #home .hero-in, .sec .wrap > .mb-8, #tentang .wrap > div:last-child, #taruna .wrap > p, #taruna .wrap > .mb-5, footer .wrap { text-align: center; }
+  .lede, #tentang .wrap > div:last-child { margin-inline: auto; }
+  #home .hero-in .flex, #tentang .flex-wrap, #taruna .mb-5, #roleChips, footer .wrap { justify-content: center; }
+  #walikelas .card { grid-template-columns: 1fr; justify-items: center; text-align: center; margin-inline: auto; }
+  #walikelas blockquote { border-left-width: 0; padding-left: 0; }
+}

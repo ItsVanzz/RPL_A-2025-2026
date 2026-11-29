@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Website kelas XI RPL A: taruna, wali kelas, perjalanan kelas, dan galeri.">
+  <meta name="theme-color" content="#050b1a">
+  <title>XI RPL A</title>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+</head>
+<body>
+<div id="bar" class="fixed inset-x-0 top-0 z-30 h-0.5 origin-left bg-accent" style="transform:scaleX(0)" aria-hidden="true"></div>
+<a href="#main" class="absolute -left-[999px] top-2 z-30 bg-accent px-3 py-2 text-ink focus:left-4">Langsung ke konten</a>
+
+<header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
+  <div class="wrap relative flex min-h-[60px] items-center gap-4">
+    <a href="#home" class="flex items-center gap-2 whitespace-nowrap font-mono text-[15px] font-semibold text-fg no-underline"><b class="text-accent">~/</b>xi-rpl-a</a>
+    <nav aria-label="Navigasi utama" class="ml-auto hidden lg:block"><ul id="navDesktop" class="flex gap-1"></ul></nav>
+    <button id="themeBtn" type="button" class="icon-btn ml-auto lg:ml-0" aria-label="Ganti tema">tema</button>
+    <button id="menuBtn" type="button" class="icon-btn lg:hidden" aria-expanded="false" aria-controls="navMobile">menu</button>
+    <nav id="navMobile" aria-label="Menu kelas" hidden class="absolute inset-x-0 top-full border-b border-line bg-bg px-4 pb-3 pt-2 lg:hidden"><ul id="navMobileList" class="grid"></ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- home -->
+  <div id="home" class="wrap relative isolate py-14 md:pb-16">
+    <div class="glow pointer-events-none absolute right-0 top-0 -z-10 size-[min(460px,90vw)] rounded-full" aria-hidden="true"></div>
+    <div class="grid items-center gap-10 md:grid-cols-[1.1fr_.9fr]">
+      <div class="hero-in min-w-0">
+        <p class="eyebrow">SMKN 2 Subang · 2025/2026</p>
+        <h1 class="mt-3 font-display text-[clamp(2.4rem,6vw,4.2rem)] font-extrabold leading-[1.05] tracking-tight text-balance">XI RPL A.<br><span class="glow-text text-accent">Ngoding bareng,</span> tumbuh bareng.</h1>
+        <p class="lede my-5">Rumah online kelas kami: kenali tarunanya, ikuti perjalanan kelas, dan lihat galeri.</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a class="btn btn-primary" href="#tentang">Kenali kelas</a>
+          <a class="btn" href="#taruna">Lihat taruna</a>
+        </div>
+        <div class="mt-8 flex gap-8 tabular-nums">
+          <div class="grid"><b id="statMembers" class="font-display text-3xl font-extrabold"></b><span class="font-mono text-xs uppercase tracking-wider text-muted">taruna</span></div>
+          <div class="grid"><b class="font-display text-3xl font-extrabold">1</b><span class="font-mono text-xs uppercase tracking-wider text-muted">kelas</span></div>
+        </div>
+      </div>
+      <div class="card hero-card min-w-0 overflow-hidden font-mono text-[13.5px] leading-7" aria-label="Terminal dekoratif">
+        <div class="flex items-center gap-1.5 border-b border-line bg-surface2 px-3.5 py-2.5 text-xs text-muted"><i class="size-2.5 rounded-full bg-line"></i><i class="size-2.5 rounded-full bg-line"></i><i class="size-2.5 rounded-full bg-line"></i><span class="ml-auto">taruna@xi-rpl-a: ~</span></div>
+<pre id="term" class="m-0 overflow-x-auto whitespace-pre px-[18px] py-4"><span class="text-accent">$</span> whoami
+XI RPL A · Rekayasa Perangkat Lunak
+<span class="text-accent">$</span> ping masa-depan -c 3
+<span class="text-muted">64 bytes: icmp_seq=1 belajar=konsisten</span>
+<span class="text-muted">64 bytes: icmp_seq=2 tugas=dikerjakan</span>
+<span class="text-muted">64 bytes: icmp_seq=3 teman=solid</span>
+<span class="text-ok">3 packets transmitted, 0% packet loss</span>
+<span class="text-accent">$</span> <span class="cursor inline-block h-[1.1em] w-2 bg-accent align-text-bottom"></span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- marquee stack -->
+  <div class="marquee border-t border-line py-4" aria-hidden="true"><div id="marqueeTrack" class="marquee-track font-mono text-sm text-muted"></div></div>
+
+  <!-- tentang -->
+  <section id="tentang" class="sec"><div class="wrap">
+    <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 01 — tentang</p><h2 class="h2">Satu ruang, satu repo, banyak commit.</h2></div>
+    <div class="max-w-[62ch] space-y-3.5">
+      <p>Kami kelas XI Rekayasa Perangkat Lunak A. Sehari-hari kami belajar membangun aplikasi web, merancang database, dan bekerja dalam tim memakai Git.</p>
+      <p>Website ini kami rawat bersama. Setiap taruna boleh menyumbang foto atau perbaikan kode lewat pull request.</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="rounded-full border border-line px-2.5 py-1 font-mono text-xs text-muted">pemrograman web</span>
+        <span class="rounded-full border border-line px-2.5 py-1 font-mono text-xs text-muted">basis data</span>
+        <span class="rounded-full border border-line px-2.5 py-1 font-mono text-xs text-muted">UI/UX</span>
+        <span class="rounded-full border border-line px-2.5 py-1 font-mono text-xs text-muted">kerja tim</span>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- wali kelas -->
+  <section id="walikelas" class="sec"><div class="wrap">
+    <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 02 — wali kelas</p><h2 class="h2">Pembimbing kami.</h2></div>
+    <div class="card grid max-w-xl grid-cols-[auto_1fr] items-start gap-[18px] p-6">
+      <div class="grid size-16 place-items-center rounded-xl border border-line bg-surface2 font-display text-xl font-extrabold text-accent" aria-hidden="true">BS</div>
+      <div>
+        <h3 class="font-display text-lg font-semibold">Ibu Imas Rohayati, S.T.</h3>
+        <p class="font-mono text-xs text-muted">Guru Produktif RPL</p>
+        <blockquote class="mt-3 border-l-2 border-accent pl-3 italic text-muted">"Error itu bukan musuh. Baca pesannya, pahami, lalu perbaiki."</blockquote>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- taruna -->
+  <section id="taruna" class="sec"><div class="wrap">
+    <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 03 — taruna</p><h2 class="h2">Orang-orang di balik kelas ini.</h2></div>
+    <div class="mb-5 flex flex-wrap items-center gap-2.5">
+      <div id="roleChips" role="group" aria-label="Saring berdasarkan peran" class="flex flex-wrap gap-2"></div>
+      <input id="memberSearch" type="search" class="field max-w-xs md:ml-auto" placeholder="cari nama…" aria-label="Cari taruna">
+    </div>
+    <p id="memberCount" class="mb-3.5 font-mono text-xs text-muted"></p>
+    <div id="members" class="cflow" tabindex="0" aria-label="Daftar taruna, geser ke samping atau pakai tombol panah"></div>
+    <div class="flex items-center justify-center gap-3 font-mono text-xs text-muted">
+      <button id="cfPrev" type="button" class="icon-btn" aria-label="Taruna sebelumnya">←</button>
+      <span id="cfPos" class="min-w-16 text-center tabular-nums" aria-live="polite"></span>
+      <button id="cfNext" type="button" class="icon-btn" aria-label="Taruna berikutnya">→</button>
+    </div>
+    <p class="mt-2 text-center text-xs text-muted">Geser kartu atau pakai tombol panah. Tekan kartu di tengah untuk melihat profil.</p>
+  </div></section>
+
+  <!-- perjalanan -->
+  <section id="perjalanan" class="sec"><div class="wrap">
+    <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 04 — perjalanan</p><h2 class="h2">Jejak kami, hop demi hop.</h2></div>
+    <div class="card overflow-hidden font-mono">
+      <div class="overflow-x-auto whitespace-nowrap border-b border-line px-[18px] py-3.5 text-[13px] text-muted"><b class="font-semibold text-accent">$</b> traceroute -n xi-rpl-a</div>
+      <ol id="hops" class="py-2"></ol>
+      <div class="border-t border-line px-[18px] py-3 text-[13px] text-ok">xi-rpl-a reached · 0% packet loss</div>
+    </div>
+  </div></section>
+
+  <!-- galeri -->
+  <section id="galeri" class="sec"><div class="wrap">
+    <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 05 — galeri</p><h2 class="h2">Momen yang kami simpan.</h2>
+      <p class="lede">Gambar di bawah masih penanda tempat. Ganti dengan foto kegiatan, pakai foto kelompok dari jauh, bukan close-up wajah.</p></div>
+    <div id="gallery" class="grid grid-cols-2 gap-2.5 md:grid-cols-4"></div>
+  </div></section>
+
+  <!-- kontak -->
+  <section id="kontak" class="sec"><div class="wrap">
+    <div class="mb-8 grid gap-2.5"><p class="eyebrow">// 06 — kontak</p><h2 class="h2">Mau kolaborasi atau tanya sesuatu?</h2></div>
+    <div class="grid gap-7 md:grid-cols-[.9fr_1.1fr]">
+      <div class="grid content-start gap-2.5">
+        <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Instagram</span><a class="break-words" href="https://www.instagram.com/" target="_blank" rel="noopener">@xirpla.contoh</a></div>
+        <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Email</span><b class="break-words font-medium">xirpla@contoh.sch.id</b></div>
+        <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Lokasi</span><span>Gedung B lantai 2, Lab RPL 1</span></div>
+        <div class="card grid grid-cols-[100px_1fr] gap-2.5 px-4 py-3.5 text-[14.5px]"><span class="pt-0.5 font-mono text-xs uppercase tracking-wider text-muted">Repo</span><a class="break-words" href="https://github.com/" target="_blank" rel="noopener">github.com/xirpla/web-kelas</a></div>
+      </div>
+      <form id="contactForm" novalidate class="card grid gap-3.5 p-[22px]">
+        <label class="grid gap-1.5 text-sm font-medium" for="fName">Nama<input id="fName" name="nama" required autocomplete="name" class="field" placeholder="Nama kamu"></label>
+        <label class="grid gap-1.5 text-sm font-medium" for="fEmail">Email<input id="fEmail" name="email" type="email" required autocomplete="email" class="field" placeholder="email@contoh.com"></label>
+        <label class="grid gap-1.5 text-sm font-medium" for="fMsg">Pesan<textarea id="fMsg" name="pesan" maxlength="1000" required class="field min-h-[120px] resize-y" placeholder="Tulis pesanmu di sini…"></textarea></label>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="btn btn-primary" type="submit">Kirim pesan</button>
+          <small id="charCount" class="font-mono text-muted">0 / 1000</small>
+        </div>
+        <p id="formMsg" role="status" class="m-0 font-mono text-[13px] text-ok"></p>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer class="border-t border-line pb-24 pt-7 font-mono sm:pb-7 text-[13px] text-muted">
+  <div class="wrap flex flex-wrap justify-between gap-3">
+    <span>© 2026 XI RPL A · SMKN 2 Subang</span>
+    <span>dirawat bersama oleh taruna kelas</span>
+  </div>
+</footer>
+
+<aside id="player" hidden aria-label="Pemutar musik" class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-20 flex w-[min(320px,calc(100vw-2rem))] justify-end font-mono text-[13px]">
+  <button id="pFab" type="button" hidden class="icon-btn size-11 rounded-full text-base" aria-label="Tampilkan pemutar musik">♪</button>
+  <div id="pBody" class="card pbody w-full shadow-xl">
+  <div class="flex items-center gap-2 p-2.5">
+    <button id="pPlay" type="button" class="icon-btn" aria-label="Putar">▶</button>
+    <div class="min-w-0 flex-1"><p id="pTitle" class="truncate text-fg"></p><p id="pSub" class="truncate text-xs text-muted"></p></div>
+    <button id="pPrev" type="button" class="icon-btn" aria-label="Lagu sebelumnya">←</button>
+    <button id="pNext" type="button" class="icon-btn" aria-label="Lagu berikutnya">→</button>
+    <button id="pList" type="button" class="icon-btn" aria-label="Daftar lagu" aria-expanded="false" aria-controls="pQueue">☰</button>
+    <button id="pHide" type="button" class="icon-btn" aria-label="Sembunyikan pemutar">–</button>
+  </div>
+  <div class="flex items-center gap-2 px-3 pb-2.5 text-xs text-muted">
+    <span id="pCur" class="tabular-nums">0:00</span>
+    <input id="pSeek" type="range" min="0" max="100" step="0.1" value="0" class="h-1 min-w-0 flex-1 accent-accent" aria-label="Posisi lagu">
+    <span id="pDur" class="tabular-nums">0:00</span>
+  </div>
+  <ol id="pQueue" hidden class="max-h-48 overflow-y-auto border-t border-line"></ol>
+  <audio id="audio" preload="none"></audio>
+</div>
+</aside>
+
+<dialog id="profile" aria-labelledby="prName" class="m-auto w-[min(460px,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-fg backdrop:bg-black/75">
+  <div class="relative grid justify-items-center gap-3 p-8 text-center">
+    <button id="prClose" type="button" class="icon-btn absolute right-4 top-4 rounded-full" aria-label="Tutup profil">×</button>
+    <div id="prAvatar" class="relative grid size-28 overflow-hidden place-items-center rounded-full border-2 border-accent bg-surface2 font-display text-3xl font-extrabold text-accent" style="box-shadow:var(--glow)" aria-hidden="true"></div>
+    <h3 id="prName" class="font-display text-2xl font-extrabold"></h3>
+    <span id="prRole" class="rounded-full border border-line bg-surface2 px-3 py-1 font-mono text-xs font-semibold text-muted"></span>
+    <dl class="mt-2 grid w-full grid-cols-3 gap-2.5 text-left">
+      <div class="card bg-surface2 px-3.5 py-3"><dt class="font-mono text-[11px] uppercase tracking-wider text-muted">NIT</dt><dd id="prNit" class="mt-1 font-semibold tabular-nums"></dd></div>
+      <div class="card bg-surface2 px-3.5 py-3"><dt class="font-mono text-[11px] uppercase tracking-wider text-muted">No. Absen</dt><dd id="prNo" class="mt-1 font-semibold"></dd></div>
+      <div class="card bg-surface2 px-3.5 py-3"><dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Kelas</dt><dd class="mt-1 font-semibold">XI RPL A</dd></div>
+      <div class="card col-span-3 bg-surface2 px-3.5 py-3"><dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Hobi</dt><dd id="prHobi" class="mt-1 font-semibold"></dd></div>
+      <div class="card col-span-3 bg-surface2 px-3.5 py-3"><dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Kata-kata</dt><dd id="prQuote" class="mt-1 italic text-link"></dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-label="Foto diperbesar" class="m-auto w-[min(900px,calc(100vw-2rem))] rounded-[10px] border border-line bg-surface p-0 text-fg backdrop:bg-black/75">
+  <canvas id="lbCanvas" width="1200" height="900" class="block aspect-[4/3] h-auto w-full"></canvas>
+  <div class="flex items-center gap-2.5 px-3.5 py-3 font-mono text-[13px]">
+    <button id="lbPrev" type="button" class="icon-btn" aria-label="Sebelumnya">←</button>
+    <span id="lbCap" class="min-w-0 flex-1"></span>
+    <button id="lbNext" type="button" class="icon-btn" aria-label="Berikutnya">→</button>
+    <button id="lbClose" type="button" class="icon-btn">tutup</button>
+  </div>
+</dialog>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
